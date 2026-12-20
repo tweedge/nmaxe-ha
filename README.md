@@ -3,9 +3,9 @@
 [![Validate](https://github.com/tweedge/nmaxe-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/tweedge/nmaxe-ha/actions/workflows/validate.yml)
 [![Tests](https://github.com/tweedge/nmaxe-ha/actions/workflows/tests.yml/badge.svg)](https://github.com/tweedge/nmaxe-ha/actions/workflows/tests.yml)
 [![License](https://img.shields.io/github/license/tweedge/nmaxe-ha)](https://github.com/tweedge/nmaxe-ha)
-[![Written By](https://img.shields.io/badge/written%20by-some%20nerd-red.svg)](https://chris.partridge.tech)
-[![Follow author on Bluesky](https://img.shields.io/bluesky/followers/tweedge.net)](https://bsky.app/profile/tweedge.net)
-[![Follow author on Mastodon](https://img.shields.io/mastodon/follow/108210086817505115?domain=https%3A%2F%2Fcybersecurity.theater)](https://cybersecurity.theater/@tweedge)
+[![hey i'm tweedge](https://chris.partridge.tech/images/badges/blog.svg)](https://chris.partridge.tech)
+[![i do nerd stuff](https://chris.partridge.tech/images/badges/mastodon.svg)](https://cybersecurity.theater/@tweedge)
+[![come say hi](https://chris.partridge.tech/images/badges/bluesky.svg)](https://bsky.app/profile/tweedge.net)
 
 A read-only Home Assistant integration for NMAxe-family miners running [AxeOS firmware](https://github.com/NMminer1024/ESP-Miner-NMAxe). It polls the miner's local API and exposes hashrate, power, temperatures, blocks, shares, pool status, payout username, fans, Wi-Fi, and system health.
 
