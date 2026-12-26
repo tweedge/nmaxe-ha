@@ -76,9 +76,11 @@ class NMAxeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         data={CONF_HOST: host},
                     )
 
+        schema = _host_schema(str((user_input or {}).get(CONF_HOST, "")))
         return self.async_show_form(
             step_id="user",
-            data_schema=_host_schema(str((user_input or {}).get(CONF_HOST, ""))),
+            # Home Assistant aliases voluptuous to probatio at runtime.
+            data_schema=schema,  # type: ignore[arg-type]
             errors=errors,
         )
 
@@ -113,11 +115,12 @@ class NMAxeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         data_updates={CONF_HOST: host},
                     )
 
+        schema = _host_schema(
+            str((user_input or {}).get(CONF_HOST, entry.data[CONF_HOST]))
+        )
         return self.async_show_form(
             step_id="reconfigure",
-            data_schema=_host_schema(
-                str((user_input or {}).get(CONF_HOST, entry.data[CONF_HOST]))
-            ),
+            data_schema=schema,  # type: ignore[arg-type]
             errors=errors,
             description_placeholders={"name": entry.title},
         )
@@ -147,40 +150,41 @@ class NMAxeOptionsFlow(config_entries.OptionsFlow):
             return self.async_create_entry(title="", data=user_input)
 
         options = self.config_entry.options
+        schema = vol.Schema(
+            {
+                vol.Required(
+                    CONF_SCAN_INTERVAL,
+                    default=options.get(
+                        CONF_SCAN_INTERVAL,
+                        DEFAULT_SCAN_INTERVAL,
+                    ),
+                ): selector.NumberSelector(
+                    selector.NumberSelectorConfig(
+                        min=MIN_SCAN_INTERVAL,
+                        max=MAX_SCAN_INTERVAL,
+                        step=1,
+                        mode=selector.NumberSelectorMode.BOX,
+                        unit_of_measurement="s",
+                    )
+                ),
+                vol.Required(
+                    CONF_POOL_REFRESH_INTERVAL,
+                    default=options.get(
+                        CONF_POOL_REFRESH_INTERVAL,
+                        DEFAULT_POOL_REFRESH_INTERVAL,
+                    ),
+                ): selector.NumberSelector(
+                    selector.NumberSelectorConfig(
+                        min=0,
+                        max=MAX_POOL_REFRESH_INTERVAL,
+                        step=1,
+                        mode=selector.NumberSelectorMode.BOX,
+                        unit_of_measurement="s",
+                    )
+                ),
+            }
+        )
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_SCAN_INTERVAL,
-                        default=options.get(
-                            CONF_SCAN_INTERVAL,
-                            DEFAULT_SCAN_INTERVAL,
-                        ),
-                    ): selector.NumberSelector(
-                        selector.NumberSelectorConfig(
-                            min=MIN_SCAN_INTERVAL,
-                            max=MAX_SCAN_INTERVAL,
-                            step=1,
-                            mode=selector.NumberSelectorMode.BOX,
-                            unit_of_measurement="s",
-                        )
-                    ),
-                    vol.Required(
-                        CONF_POOL_REFRESH_INTERVAL,
-                        default=options.get(
-                            CONF_POOL_REFRESH_INTERVAL,
-                            DEFAULT_POOL_REFRESH_INTERVAL,
-                        ),
-                    ): selector.NumberSelector(
-                        selector.NumberSelectorConfig(
-                            min=0,
-                            max=MAX_POOL_REFRESH_INTERVAL,
-                            step=1,
-                            mode=selector.NumberSelectorMode.BOX,
-                            unit_of_measurement="s",
-                        )
-                    ),
-                }
-            ),
+            data_schema=schema,  # type: ignore[arg-type]
         )

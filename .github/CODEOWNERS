@@ -1,0 +1,13 @@
+# Owners for the quality gates and the test oracle. Changes to these paths are
+# requested for review from their owner before merge.
+*                        @tweedge
+
+/.github/                @tweedge
+/tests/                  @tweedge
+/custom_components/      @tweedge
+/requirements_lint.txt   @tweedge
+/requirements_test.txt   @tweedge
+/requirements_assets.txt @tweedge
+/pyproject.toml          @tweedge
+/goodbar.toml            @tweedge
+/goodbar.audit.json      @tweedge

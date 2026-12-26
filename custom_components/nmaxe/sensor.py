@@ -134,6 +134,15 @@ def _fan_value(data: NMAxeData, fan_id: int, field: str) -> StateType:
     return None
 
 
+def _fan_reader(fan_id: int, field: str) -> Callable[[NMAxeData], StateType]:
+    """Return a value reader for one field of one fan."""
+
+    def reader(data: NMAxeData) -> StateType:
+        return _fan_value(data, fan_id, field)
+
+    return reader
+
+
 SENSOR_DESCRIPTIONS: tuple[NMAxeSensorEntityDescription, ...] = (
     NMAxeSensorEntityDescription(
         key="hashrate",
@@ -473,11 +482,7 @@ async def async_setup_entry(
                     state_class=SensorStateClass.MEASUREMENT,
                     suggested_display_precision=0,
                     entity_category=EntityCategory.DIAGNOSTIC,
-                    value_fn=lambda data, fan_id=fan.id, fan_field=field: _fan_value(
-                        data,
-                        fan_id,
-                        fan_field,
-                    ),
+                    value_fn=_fan_reader(fan.id, field),
                 )
             )
 
