@@ -108,6 +108,7 @@ pytest
 pip install -r requirements_lint.txt
 ruff check .
 ruff format --check .
+mypy
 ```
 
 To regenerate the icons and logo:
@@ -119,7 +120,7 @@ python scripts/generate_assets.py
 
 The generator writes light and dark logo variants plus the icon and 2x assets. Edit the constants at the top of `scripts/generate_assets.py` to adjust sizes, padding, text, and colors.
 
-CI runs hassfest, HACS validation, Ruff, pytest, CodeQL, dependency review, and zizmor on every push and pull request.
+CI runs hassfest, HACS validation, Ruff, mypy, pytest, CodeQL, dependency review, gitleaks, zizmor, and goodbar on every push and pull request.
 
 ## License
 

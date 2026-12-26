@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
 
 def _as_seconds(value: object) -> int | None:
-    if isinstance(value, bool):
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         return None
     try:
         return int(value)

@@ -146,3 +146,12 @@ ignore = [
   "S106",
   "SLF001",
 ]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["custom_components/nmaxe"]
+check_untyped_defs = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
